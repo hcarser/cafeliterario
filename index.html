@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Literario 3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/"
+        }
+    }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-white m-0 p-0 overflow-hidden">
+
+<div id="app-container">
+    <div id="scene-container">
+        <!-- Pantalla de Bienvenida -->
+        <div id="welcome-screen" class="absolute inset-0 bg-gray-900 z-40 flex flex-col items-center justify-center p-4 text-center transition-opacity duration-500">
+            <h1 class="text-5xl md:text-7xl font-bold text-amber-300 mb-4" style="font-family: 'Cormorant Garamond', serif;">Café Literario</h1>
+            <p class="text-xl md:text-2xl text-slate-300 mb-10">Un simulador para conversar con la historia.</p>
+            <div class="w-full max-w-sm">
+                <label for="name-input" class="text-lg text-slate-400 mb-2 block">Por favor, escribe tu nombre para comenzar</label>
+                <input id="name-input" type="text" class="w-full bg-gray-800 border border-gray-600 rounded-lg py-3 px-4 text-center text-white text-lg focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="Tu nombre">
+                <button id="start-btn" class="w-full bg-amber-500 hover:bg-amber-600 text-gray-900 font-bold py-3 px-4 rounded-lg mt-6 text-lg transition-colors">Entrar al Café</button>
+            </div>
+             <button id="fullscreen-btn" class="absolute bottom-6 right-6 bg-gray-800 hover:bg-gray-700 text-slate-300 p-3 rounded-full" title="Poner en pantalla completa">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            </button>
+        </div>
+
+        <div id="character-selection" class="absolute inset-0 bg-black bg-opacity-80 z-20 flex flex-col items-center justify-start p-4 pt-8 sm:pt-16 pb-8 overflow-y-auto transition-opacity duration-500 hidden">
+            <div class="text-center mb-8 flex-shrink-0">
+                <h1 class="text-4xl md:text-6xl font-bold text-amber-300 mb-2" style="font-family: 'Cormorant Garamond', serif;">Café Literario</h1>
+                <p class="text-lg md:text-xl text-slate-300">Bienvenido/a. Elige a una leyenda de la literatura para conversar.</p>
+                <h2 class="text-2xl font-semibold text-white mt-6">¿Con quién deseas tomarte un café?</h2>
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-3 max-w-7xl">
+                <!-- Tarjetas de personajes generadas por JS -->
+            </div>
+        </div>
+
+        <div id="loading-screen" class="absolute inset-0 bg-gray-900 z-30 flex flex-col items-center justify-center hidden">
+            <div class="text-3xl font-bold text-amber-300 mb-4">Preparando tu mesa...</div>
+            <div class="w-16 h-16 border-4 border-t-amber-300 border-gray-600 rounded-full animate-spin"></div>
+        </div>
+
+        <button id="back-to-menu" class="absolute top-4 left-4 z-20 bg-amber-500 hover:bg-amber-600 rounded-full p-3 text-gray-900 transition-colors hidden" title="Volver al menú">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        </button>
+
+        <canvas id="bg"></canvas>
+
+        <div id="chat-container" class="z-10">
+            <div id="messages"></div>
+            <div id="suggestions-wrapper">
+                <div id="suggested-questions"></div>
+                <button id="scroll-left" class="scroll-arrow hidden">&lt;</button>
+                <button id="scroll-right" class="scroll-arrow hidden">&gt;</button>
+            </div>
+            <form id="chat-form" class="flex items-center mt-2">
+                <input id="chat-input" type="text" class="flex-grow bg-gray-800 border border-gray-600 rounded-full py-2 px-4 focus:outline-none focus:ring-2 focus:ring-amber-400 text-white" placeholder="Escribe tu pregunta aquí...">
+                <button type="submit" class="ml-3 bg-amber-500 hover:bg-amber-600 rounded-full p-3 text-gray-900 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
