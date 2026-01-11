@@ -450,7 +450,7 @@ import * as THREE from 'three';
     async function callGeminiAPI(prompt) {
         const personaPrompt = `Actúa EXACTAMENTE como ${currentAuthor.name}. Responde a la siguiente pregunta de un estudiante de séptimo grado. Usa tu estilo de expresión, vocabulario, tono y contexto histórico. Tu respuesta debe ser educativa, clara y atractiva para un joven. No rompas el personaje bajo ninguna circunstancia. La pregunta es: "${prompt}"`;
         const payload = { contents: [ ...chatHistory.slice(-6), { role: "user", parts: [{ text: personaPrompt }] } ] };
-        const apiKey = "AIzaSyDUft77jEIeTBaVkU97ME04PeXFysJQVEc";
+        const apiKey = "";
         const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
         let attempts = 0;
         const maxAttempts = 5;
@@ -518,4 +518,5 @@ import * as THREE from 'three';
     });
     scrollRightBtn.addEventListener('click', () => {
         suggestedQuestionsContainer.scrollLeft += 200;
+
     });
